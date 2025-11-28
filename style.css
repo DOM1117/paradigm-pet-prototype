@@ -1,0 +1,100 @@
+/* ==================================== */
+/* 1. BRANDING & ACCESSIBILITY COLORS   */
+/* ==================================== */
+:root {
+    /* Primary Colors */
+    --midnight-blue: #003B6D; /* Header, H1/H2 Titles */
+    --blue-sky: #6699CC;    /* CTA Buttons, Active Links */
+    /* Secondary Colors */
+    --dim-gray: #676767;    /* Body Text Color (High Contrast - Required) */
+    --silver: #BDBDBD;      /* Subtle Background/Line Breaks */
+    --background-color: #f8f8f8; /* Light background for accessibility */
+}
+
+/* ==================================== */
+/* 2. BASE & ACCESSIBILITY STYLES       */
+/* ==================================== */
+body {
+    font-family: Arial, sans-serif;
+    color: var(--dim-gray); 
+    background-color: var(--background-color);
+    margin: 0;
+    padding: 0;
+    font-size: 17px; /* Ensures excellent readability */
+    line-height: 1.6;
+}
+
+h1, h2 {
+    color: var(--midnight-blue); /* Midnight Blue for headers */
+    border-bottom: 2px solid var(--silver); /* Line break style */
+    padding-bottom: 10px;
+}
+
+/* ==================================== */
+/* 3. HEADER & NAVIGATION STYLES        */
+/* ==================================== */
+.header-bar {
+    background-color: var(--midnight-blue); /* Midnight Blue background */
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.logo-placeholder {
+    color: white;
+    font-size: 1.8em;
+    font-weight: bold;
+}
+
+/* Secondary Navigation Links (Main Menu) */
+.nav-menu a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    margin: 0 5px;
+    transition: background-color 0.3s;
+}
+
+/* Positional Awareness: Active Page Highlight (Required) */
+.nav-menu a.active {
+    background-color: var(--blue-sky); /* Blue Sky for active link */
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* Contact Us Button (Required Blue Sky Accent) */
+.contact-button {
+    background-color: var(--blue-sky); 
+    color: white !important; 
+    padding: 10px 20px;
+    margin-left: 20px;
+    border-radius: 5px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+/* ==================================== */
+/* 4. MAIN LAYOUT & FOOTER              */
+/* ==================================== */
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.footer {
+    background-color: var(--midnight-blue);
+    color: white;
+    padding: 20px 50px;
+    text-align: center;
+    margin-top: 50px;
+    font-size: 0.9em;
+}
+
+.footer a {
+    color: var(--blue-sky); /* Links in the footer */
+    text-decoration: none;
+    margin: 0 10px;
+}

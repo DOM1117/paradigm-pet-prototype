@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paradigm Pet Professionals - Small Animal Care</title>
+    <style>
+        /* --- Brand Color Variables --- */
+        :root {
+            --color-primary: #003B6D; /* Midnight Blue */
+            --color-accent: #6699CC;  /* Blue Sky (Light Blue) */
+            --color-text: #676767;    /* Dim Gray */
+            --color-background-light: #BDBDBD; /* Silver */
+            --color-white: #ffffff;
+            --color-success: #2ECC71; 
+        }
+        /* Basic Reset and Accessibility Setup */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-background-light); 
+            color: var(--color-text);
+            box-sizing: border-box;
+        }
+
+        * {box-sizing: border-box;}
+
+        a {
+            text-decoration: none;
+            color: var(--color-primary);
+        }
+
+        h1, h2, h3 {
+            color: var(--color-primary);
+        }
+
+        /* --- 1. Header (Midnight Blue Top Bar) --- */
+        .main-header {
+            background-color: var(--color-primary); 
+            padding: 15px 5%;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-logo {
+            width: 60px; 
+            height: auto;
+            margin-right: 15px;
+            background-color: white; 
+            border-radius: 50%;
+            padding: 5px;
+        }
+
+        .main-header h1 {
+            color: var(--color-white); 
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: normal;
+        }
+
+        /* --- 2. Secondary Navigation Bar (Main Menu) --- */
+        .secondary-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center; /* Ensures vertical alignment */
+            background-color: var(--color-white); 
+            padding: 15px 5%;
+            border-bottom: 1px solid #ddd;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .secondary-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 25px;
+            align-items: center; /* Ensures link items are vertically aligned */
+        }
+
+        .secondary-links a {
+            color: var(--color-text); /* Default: Dim Gray */
+            font-weight: bold;
+            font-size: 0.9em;
+            transition: color 0.3s;
+        }
+
+        .secondary-links a:hover {
+            color: var(--color-accent); /* Hover: Blue Sky */
+        }
+        
+        /* Highlight for the current page (kept the style, but removed the class from the element below) */
+        .secondary-links a.active-page {
+            color: var(--color-accent) !important;
+        }
+
+        /* Prominent Contact Us Button (Light Blue/Accent) */
+        .contact-button {
+            background-color: var(--color-accent); /* LIGHT BLUE ACCENT COLOR (The primary button color) */
+            color: white !important; /* Ensure text color is white on the button */
+            padding: 10px 20px;
+            border-radius: 3px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: background-color 0.3s;
+            /* Ensures button is aligned with links */
+            align-self: center; 
+        }
+
+        .contact-button:hover {
+            background-color: #5380b3; /* Darker accent blue on hover */
+        }
+
+        /* --- Content Layout Styles --- */
+
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        .main-layout {
+            display: flex;
+            gap: 30px;
+            padding-bottom: 30px;
+            padding-top: 20px; 
+            /* Ensure wrapping on small screens */
+            flex-wrap: wrap; 
+        }
+        
+        .article-content { /* Gives the text a white background and shadow */
+            flex-grow: 1;
+            width: 100%; 
+            padding: 30px; 
+            background-color: var(--color-white); 
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            /* Limits width on large screens for readability */
+            max-width: 800px; 
+            margin: 0 auto; /* Center the content card */
+        }
+        
+        .article-title {
+            color: var(--color-primary);
+            font-size: 2em;
+            border-bottom: 3px solid var(--color-accent);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            text-align: center; 
+        }
+
+        /* Styling for the image and list */
+        .animal-image {
+            width: 100%;
+            max-width: 400px; /* Max size for the image */
+            height: auto;
+            display: block;
+            margin: 20px auto 30px auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .resource-list {
+            margin: 20px 0 20px 0;
+            list-style-type: none; 
+            padding-left: 0;
+        }
+
+        .resource-list li {
+            padding-left: 1.5em; 
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        .resource-list li::before {
+            content: "➔"; /* Custom bullet point */
+            color: var(--color-accent);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+        
+        .resource-list a {
+            font-weight: normal;
+        }
+
+        /* --- 5. Footer --- */
+        .main-footer {
+            background-color: var(--color-primary); 
+            color: white;
+            padding: 20px 5%;
+            margin-top: 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-contact-button {
+            background-color: var(--color-accent); 
+            color: white !important;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 3px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            border: 1px solid white;
+        }
+
+        .footer-contact-button:hover {
+            background-color: #5380b3;
+        }
+
+        .footer-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .footer-logo img {
+            height: 30px; 
+            width: auto;
+            background-color: white;
+            padding: 3px;
+            border-radius: 50%;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .secondary-nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .secondary-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER (Consistent across all pages) -->
+    <header class="main-header">
+        <div class="logo-container">
+            <img src="PPP_logo.png" onerror="this.onerror=null;this.src='https://placehold.co/60x60/ffffff/003B6D?text=Logo';" alt="Paradigm Pet Professionals Logo" class="header-logo"> 
+            <h1>Paradigm Pet Professionals</h1>
+        </div>
+    </header>
+
+    <!-- SECONDARY NAVIGATION BAR (Main Menu) -->
+    <nav class="secondary-nav">
+        <ul class="secondary-links">
+            <!-- Navigation links are in the correct order -->
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="cats.html">CATS</a></li>
+            <li><a href="dogs.html">DOGS</a></li>
+            <li><a href="fish.html">FISH</a></li> <!-- FISH moved before BIRDS -->
+            <li><a href="birds.html">BIRDS</a></li> 
+            <!-- Removed class="active-page" attribute from the link -->
+            <li><a href="small_animal.html">SMALL ANIMAL OWNERS CONTENT</a></li>
+            <li><a href="faqs.html">FAQS</a></li>
+            <li><a href="company.html">COMPANY OVERVIEW</a></li>
+        </ul>
+        <a href="contact.html" class="contact-button">CONTACT US</a> 
+    </nav>
+
+    <main class="content-container">
+        
+        <div class="main-layout">
+            
+            <!-- MAIN ARTICLE CONTENT CONTAINER (White background card) -->
+            <article class="article-content">
+                
+                <h1 class="article-title">Content for Small-Animal Owners</h1>
+                
+                <!-- Image for the page -->
+                <img src="small_animal1.jpg" 
+                     onerror="this.onerror=null;this.src='https://placehold.co/400x300/6699CC/ffffff?text=Small+Animal+Placeholder';" 
+                     alt="A small guinea pig sitting in a bed of hay." 
+                     class="animal-image"> 
+
+                <p>
+                    Sometimes we want a pet in our life but think it’s impossible
+                    because we are not home enough to take care of it, or we don’t have enough room.
+                    Consider adopting a small animal such as a hermit crab, mouse, gerbil, hamster,
+                    guinea pig, or even a chinchilla! 
+                </p>
+
+                <p>
+                    Depending on which type of animal you adopt, you can provide a comfortable environment using anything from small to large cages or
+                    glass aquariums. You will also need to provide amenities for your new pet, such
+                    as bedding or substrate, toys, an exercise wheel, a water dish or drip bottle, a
+                    food dish, and grooming equipment. You also need to consider if your new pet will
+                    need a friend or if it will be happy living alone. 
+                </p>
+                
+                <p style="font-weight: bold; color: var(--color-primary);">
+                    Our “Pexperts” are here to help you decide which pet is right for you and how to provide them with a happy home. 
+                    <a href="contact.html" style="color: var(--color-accent); text-decoration: underline;">Schedule a consultation with us today!</a>
+                </p>
+                
+                <h2>Helpful Resources:</h2>
+                
+                <!-- List of resources -->
+                <ul class="resource-list">
+                    <li><a href="https://www.animalhumanesociety.org/adoption/guinea-pig-care" target="_blank" rel="noopener noreferrer">Guinea Pig Care</a></li>
+                    <li><a href="https://www.bluecross.org.uk/pet-advice/caring-your-mouse" target="_blank" rel="noopener noreferrer">Mouse Care</a></li>
+                    <li><a href="https://pethermitcrabs.org/cage-habitat/" target="_blank" rel="noopener noreferrer">Hermit Crab Care</a></li>
+                    <li><a href="https://chinchillacare.org/cage-habitat/" target="_blank" rel="noopener noreferrer">Chinchilla Care</a></li>
+                    <li><a href="https://petgerbils.org/cage-habitat/" target="_blank" rel="noopener noreferrer">Gerbil Care</a></li>
+                    <li><a href="https://www.pdsa.org.uk/taking-care-of-your-pet/looking-after-your-pet/small-pets/the-ideal-home-for-your-hamster" target="_blank" rel="noopener noreferrer">Hamster Care</a></li>
+                </ul>
+
+            </article>
+        </div>
+    </main>
+
+    <!-- FOOTER (Consistent across all pages) -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <a href="contact.html" class="footer-contact-button">CONTACT US</a>
+            <p class="footer-title">Paradigm Pet Professionals</p>
+            <div class="footer-logo">
+                <img src="PPP_logo2.png" onerror="this.onerror=null;this.src='https://placehold.co/30x30/ffffff/003B6D?text=L2';" alt="Paradigm Pet Professionals Logo">
+            </div> 
+        </div> 
+    </footer>
+
+</body>
+</html>

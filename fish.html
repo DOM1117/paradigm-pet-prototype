@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fish - Pet Paradigm Professionals</title>
+    <style>
+        /* --- Brand Color Variables --- */
+        :root {
+            --color-primary: #003B6D; /* Midnight Blue */
+            --color-accent: #6699CC; /* Blue Sky */
+            --color-text: #676767; /* Dim Gray */
+            --color-background-light: #BDBDBD; /* Silver */
+            --color-white: #ffffff;
+        }
+        /* Basic Reset and Accessibility Setup */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-background-light); 
+            color: var(--color-text);
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--color-primary);
+        }
+
+        h1, h2, h3 {
+            color: var(--color-primary);
+        }
+
+        /* --- 1. Header (Midnight Blue Top Bar) --- */
+        .main-header {
+            background-color: var(--color-primary); 
+            padding: 15px 5%;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-logo {
+            width: 60px; 
+            height: auto;
+            margin-right: 15px;
+            background-color: white; 
+            border-radius: 50%;
+            padding: 5px;
+        }
+
+        .main-header h1 {
+            color: var(--color-white); 
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: normal;
+        }
+
+        /* --- 2. Secondary Navigation Bar (Main Menu) --- */
+        .secondary-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--color-white); 
+            padding: 15px 5%;
+            border-bottom: 1px solid #ddd;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .secondary-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 25px;
+        }
+
+        .secondary-links a {
+            color: var(--color-text); /* Default: Dim Gray */
+            font-weight: bold;
+            font-size: 0.9em;
+            transition: color 0.3s;
+        }
+
+        .secondary-links a:hover {
+            color: var(--color-accent); /* Hover: Blue Sky */
+        }
+        
+        /* Highlight for the current page (kept the CSS rule but removed the class from the HTML) */
+        .secondary-links a.active-page {
+            color: var(--color-accent) !important;
+        }
+
+
+        /* Prominent Contact Us Button (Blue Sky) */
+        .contact-button {
+            background-color: var(--color-accent); 
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 3px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: background-color 0.3s;
+        }
+
+        .contact-button:hover {
+            background-color: #5380b3; 
+        }
+
+        /* --- 5. Footer --- */
+        .main-footer {
+            background-color: var(--color-primary); 
+            color: white;
+            padding: 20px 5%;
+            margin-top: 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-contact-button {
+            background-color: var(--color-accent); 
+            color: white !important;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 3px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            border: 1px solid white;
+        }
+
+        .footer-contact-button:hover {
+            background-color: #5380b3;
+        }
+
+        .footer-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .footer-logo img {
+            /* Changed height from 40px to 30px and padding from 5px to 3px */
+            height: 30px; 
+            width: auto;
+            background-color: white;
+            padding: 3px;
+            border-radius: 50%;
+        }
+
+        /* --- Content Layout Styles --- */
+        .page-hero {
+            background-size: cover;
+            background-position: center;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        .main-layout {
+            display: flex;
+            gap: 30px;
+            padding-bottom: 30px;
+        }
+
+        .jump-navigation {
+            flex: 0 0 250px; /* Fixed width for navigation */
+            padding: 20px;
+            background-color: var(--color-white);
+            border-radius: 8px;
+            align-self: flex-start; /* Stick to the top */
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        .jump-navigation h3 {
+            color: var(--color-primary);
+            margin-top: 0;
+            border-bottom: 2px solid var(--color-accent);
+            padding-bottom: 5px;
+        }
+
+        .jump-navigation ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .jump-navigation li {
+            margin-bottom: 10px;
+        }
+
+        .jump-navigation a {
+            color: var(--color-text);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .jump-navigation a:hover {
+            color: var(--color-accent);
+        }
+        
+        .jump-navigation .nav-image {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            margin-top: 20px;
+            object-fit: cover;
+        }
+
+        .article-content {
+            flex-grow: 1;
+            padding: 20px;
+            background-color: var(--color-white);
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .article-title {
+            color: var(--color-primary);
+            font-size: 2em;
+            border-bottom: 3px solid var(--color-accent);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        .content-subheader {
+            color: var(--color-primary);
+            margin-top: 30px;
+            padding-top: 5px;
+            border-left: 5px solid var(--color-accent);
+            padding-left: 10px;
+        }
+        
+        .bullet-list {
+            list-style-type: disc;
+            padding-left: 20px;
+            color: var(--color-text);
+        }
+        
+        .external-links {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 20px;
+            border-top: 1px solid #ddd;
+            padding-top: 15px;
+        }
+        
+        .external-links li {
+            margin-bottom: 5px;
+        }
+
+        .content-image-right, .content-image-left {
+            width: 40%;
+            height: auto;
+            border-radius: 8px;
+            margin: 15px 0;
+            object-fit: cover;
+        }
+
+        .content-image-right {
+            float: right;
+            margin-left: 20px;
+        }
+
+        .content-image-left {
+            float: left;
+            margin-right: 20px;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .main-layout {
+                flex-direction: column;
+            }
+            .secondary-nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .secondary-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .jump-navigation {
+                flex: none;
+                width: 100%;
+                order: -1; /* Place nav bar above content on mobile */
+            }
+
+            .content-image-right, .content-image-left {
+                width: 100%;
+                float: none;
+                margin: 15px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER (Consistent across all pages) -->
+    <header class="main-header">
+        <div class="logo-container">
+            <!-- Added onerror fallback -->
+            <img src="PPP_logo.png" onerror="this.onerror=null;this.src='https://placehold.co/60x60/ffffff/003B6D?text=Logo';" alt="Paradigm Pet Professionals Logo" class="header-logo"> 
+            <h1>Paradigm Pet Professionals</h1>
+        </div>
+    </header>
+
+    <!-- SECONDARY NAVIGATION BAR (Main Menu) -->
+    <nav class="secondary-nav">
+        <ul class="secondary-links">
+            <!-- Navigation links are in the correct order -->
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="cats.html">CATS</a></li>
+            <li><a href="dogs.html">DOGS</a></li>
+            <li><a href="fish.html">FISH</a></li> <!-- FISH moved before BIRDS -->
+            <li><a href="birds.html">BIRDS</a></li> 
+            <!-- Removed class="active-page" attribute from the link -->
+            <li><a href="small_animal.html">SMALL ANIMAL OWNERS CONTENT</a></li>
+            <li><a href="faqs.html">FAQS</a></li>
+            <li><a href="company.html">COMPANY OVERVIEW</a></li>
+        </ul>
+        <a href="contact.html" class="contact-button">CONTACT US</a> 
+    </nav>
+
+    <main class="content-container">
+        <!-- Hero section for Fish, now using fish.jpg as requested. -->
+        <section class="page-hero" style="background-image: url('fish2.jpg'); background-color: #6699CC;">
+            <h2 style="color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.6);">Fish: Aquatic Care and Wellness Guide</h2>
+        </section>
+
+        <div class="main-layout">
+            
+            <!-- Primary Navigation (Jump Labels) -->
+            <nav class="jump-navigation">
+                <h3>Quick Jumps:</h3>
+                <ul>
+                    <li><a href="#intro">Introduction</a></li>
+                    <li><a href="#freshwater">Freshwater Fish</a></li>
+                    <li><a href="#saltwater">Saltwater Fish</a></li>
+                    <li><a href="#resources">External Resources</a></li>
+                </ul>
+                <!-- Image for the sidebar nav, using fish2.jpg -->
+                <img src="fish1.jpg" onerror="this.onerror=null;this.src='https://placehold.co/250x150/BDBDBD/003B6D?text=Fish+Tank';" alt="A colorful fish in an aquarium" class="nav-image">
+            </nav>
+
+            <article class="article-content">
+                
+                <h1 id="intro" class="article-title">Comprehensive Aquatic Care Guide</h1>
+                
+                <p>Fish represent a broad class of aquatic animals that can live in fresh or saltwater, depending on the species. Bringing fish into your home can be an exciting hobby, especially if you intend to breed them, and the presence of a fish tank in your home can induce feelings of peace and tranquility.</p>
+                
+                <!-- Used fish2.jpg as a right-floated image for the intro -->
+                <img src="fish2.jpg" onerror="this.onerror=null;this.src='fish2.jpg';" alt="Fish swimming in a well-maintained aquarium" class="content-image-right">
+                
+                <p>Whether you are bringing your fish home for the first time or maintaining your aquarium, it is important to test your water once per week to ensure it is free from toxins that can harm your fish.</p>
+                
+                <!-- Freshwater Fish Section -->
+                <h2 id="freshwater" class="content-subheader">Freshwater Fish </h2>
+                <p>There are several freshwater fish to choose from when setting up your aquarium, but it is best to consult with a “Pexpert” to ensure your fish will get along! No matter the species, ensure your fish are suited for a freshwater environment by investing in a water testing kit. Follow these general water chemistry guidelines to ensure your fish will adapt well to your aquarium and avoid ingesting toxins that can harm or kill your fish:</p>
+
+                <ul class="bullet-list">
+                    <li><strong>pH Level:</strong> 6.8–7.6 (7.0 is considered neutral)</li>
+                    <li><strong>Ammonia:</strong> any level above zero is harmful to fish</li>
+                    <li><strong>Nitrates:</strong> 5 to 10 ppm</li>
+                    <li><strong>Nitrites:</strong> less than 0.5 ppm</li>
+                </ul>
+                
+                <!-- Saltwater Fish Section -->
+                <h2 id="saltwater" class="content-subheader">Saltwater Fish</h2>
+                <!-- Used fish.jpg as a left-floated image here -->
+                <img src="fish1.jpg" onerror="this.onerror=null;this.src='fish2.jpg';" alt="Close-up of a saltwater fish" class="content-image-left">
+                <p>Saltwater fish also offer several options when it comes to choosing among species for your aquarium. As with freshwater fish, consult with a “Pexpert” to ensure your fish will get along and are suited for a saltwater environment. Following these general guidelines to avoid dangerous water conditions and ensure the appropriate salinity level for your fishies:</p>
+                
+                <ul class="bullet-list">
+                    <li><strong>Salinity:</strong> 1.020–1.028 sg</li>
+                    <li><strong>pH Level:</strong> 7.6–8.4 (7.0 is considered neutral)</li>
+                    <li><strong>Ammonia:</strong> any level above 0.1 ppm requires attention</li>
+                    <li><strong>Nitrates:</strong> 10 to 40 ppm</li>
+                    <li><strong>Nitrites:</strong> less than 0.2 ppm</li>
+                </ul>
+                
+                <h2 id="resources" class="content-subheader">External Resources</h2>
+                <p>For more information on making your tap water safe for your fish, please visit these resources:</p>
+                <ul class="external-links">
+                    <li><a href="http://www.theaquariumwiki.org/wiki/How_to_make_tap_water_safe_for_fish" target="_blank">How to make tap water safe for fish - The Aquarium Wiki</a></li>
+                    <li><a href="http://fishbase.org/home.htm" target="_blank">FishBase - Comprehensive Information on Fish</a></li>
+                </ul>
+
+            </article>
+        </div>
+    </main>
+
+    <!-- FOOTER (Consistent across all pages) -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <a href="contact.html" class="footer-contact-button">CONTACT US</a>
+            <p class="footer-title">Paradigm Pet Professionals</p>
+            <div class="footer-logo">
+                <!-- Added onerror fallback -->
+                <img src="PPP_logo2.png" onerror="this.onerror=null;this.src='https://placehold.co/30x30/ffffff/003B6D?text=L2';" alt="Paradigm Pet Professionals Logo">
+            </div> 
+        </div> 
+    </footer>
+    
+</body>
+</html>

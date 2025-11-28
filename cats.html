@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cats - Pet Paradigm Professionals</title>
+    <style>
+        /* --- Brand Color Variables --- */
+     /* --- Brand Color Variables --- */
+      /* --- Brand Color Variables --- */
+      :root {
+            --color-primary: #003B6D; /* Midnight Blue */
+            --color-accent: #6699CC;  /* Blue Sky */
+            --color-text: #676767;    /* Dim Gray */
+            --color-background-light: #BDBDBD; /* Silver */
+            --color-white: #ffffff;
+        }
+        /* Basic Reset and Accessibility Setup */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-background-light); 
+            color: var(--color-text);
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--color-primary);
+        }
+
+        h1, h2, h3 {
+            color: var(--color-primary);
+        }
+
+        /* --- 1. Header (Midnight Blue Top Bar) --- */
+        .main-header {
+            background-color: var(--color-primary); 
+            padding: 15px 5%;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-logo {
+            width: 60px; 
+            height: auto;
+            margin-right: 15px;
+            background-color: white; 
+            border-radius: 50%;
+            padding: 5px;
+        }
+
+        .main-header h1 {
+            color: var(--color-white); 
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: normal;
+        }
+
+        /* --- 2. Secondary Navigation Bar (Main Menu) --- */
+        .secondary-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--color-white); 
+            padding: 15px 5%;
+            border-bottom: 1px solid #ddd;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .secondary-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 25px;
+        }
+
+        .secondary-links a {
+            color: var(--color-text); /* Default: Dim Gray */
+            font-weight: bold;
+            font-size: 0.9em;
+            transition: color 0.3s;
+        }
+
+        .secondary-links a:hover {
+            color: var(--color-accent); /* Hover: Blue Sky */
+        }
+        
+        /* The '.active-page' class is available but not used here,
+           to honor the request that the link should only turn blue on hover. */
+        .secondary-links a.active-page {
+            color: var(--color-accent) !important;
+        }
+
+
+        /* Prominent Contact Us Button (Blue Sky) */
+        .contact-button {
+            background-color: var(--color-accent); 
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 3px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: background-color 0.3s;
+        }
+
+        .contact-button:hover {
+            background-color: #5380b3; 
+        }
+
+        /* --- 5. Footer --- */
+        .main-footer {
+            background-color: var(--color-primary); 
+            color: white;
+            padding: 20px 5%;
+            margin-top: 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-contact-button {
+            background-color: var(--color-accent); 
+            color: white !important;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 3px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            border: 1px solid white;
+        }
+
+        .footer-contact-button:hover {
+            background-color: #5380b3;
+        }
+
+        .footer-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .footer-logo img {
+            /* Changed height from 40px to 30px and padding from 5px to 3px */
+            height: 30px; 
+            width: auto;
+            background-color: white;
+            padding: 3px;
+            border-radius: 50%;
+        }
+
+        /* --- Content Layout Styles --- */
+        .page-hero {
+            background-size: cover;
+            background-position: center;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        .main-layout {
+            display: flex;
+            gap: 30px;
+            padding-bottom: 30px;
+        }
+
+        .jump-navigation {
+            flex: 0 0 250px; /* Fixed width for navigation */
+            padding: 20px;
+            background-color: var(--color-white);
+            border-radius: 8px;
+            align-self: flex-start; /* Stick to the top */
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        .jump-navigation h3 {
+            color: var(--color-primary);
+            margin-top: 0;
+            border-bottom: 2px solid var(--color-accent);
+            padding-bottom: 5px;
+        }
+
+        .jump-navigation ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .jump-navigation li {
+            margin-bottom: 10px;
+        }
+
+        .jump-navigation a {
+            color: var(--color-text);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .jump-navigation a:hover {
+            color: var(--color-accent);
+        }
+        
+        .jump-navigation .nav-image {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            margin-top: 20px;
+            object-fit: cover;
+        }
+
+        .cat-content-article {
+            flex-grow: 1;
+            padding: 20px;
+            background-color: var(--color-white);
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .article-title {
+            color: var(--color-primary);
+            font-size: 2em;
+            border-bottom: 3px solid var(--color-accent);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        .content-subheader {
+            color: var(--color-primary);
+            margin-top: 30px;
+            padding-top: 5px;
+            border-left: 5px solid var(--color-accent);
+            padding-left: 10px;
+        }
+        
+        .bullet-list {
+            list-style-type: disc;
+            padding-left: 20px;
+            color: var(--color-text);
+        }
+
+        .content-image-right, .content-image-left {
+            width: 40%;
+            height: auto;
+            border-radius: 8px;
+            margin: 15px 0;
+            object-fit: cover;
+        }
+
+        .content-image-right {
+            float: right;
+            margin-left: 20px;
+        }
+
+        .content-image-left {
+            float: left;
+            margin-right: 20px;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .main-layout {
+                flex-direction: column;
+            }
+            .secondary-nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .secondary-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .jump-navigation {
+                flex: none;
+                width: 100%;
+                order: -1; /* Place nav bar above content on mobile */
+            }
+
+            .content-image-right, .content-image-left {
+                width: 100%;
+                float: none;
+                margin: 15px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER (Consistent across all pages) -->
+    <header class="main-header">
+        <div class="logo-container">
+            <!-- RESTORED: PPP_logo.png -->
+            <img src="PPP_logo.png" onerror="this.onerror=null;this.src='https://placehold.co/60x60/ffffff/003B6D?text=Logo';" alt="Paradigm Pet Professionals Logo" class="header-logo"> 
+            <h1>Paradigm Pet Professionals</h1>
+        </div>
+    </header>
+
+    <!-- SECONDARY NAVIGATION BAR (Main Menu) -->
+    <nav class="secondary-nav">
+        <ul class="secondary-links">
+            <!-- Navigation links are in the correct order -->
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="cats.html">CATS</a></li>
+            <li><a href="dogs.html">DOGS</a></li>
+            <li><a href="fish.html">FISH</a></li> <!-- FISH moved before BIRDS -->
+            <li><a href="birds.html">BIRDS</a></li> 
+            <!-- Removed class="active-page" attribute from the link -->
+            <li><a href="small_animal.html">SMALL ANIMAL OWNERS CONTENT</a></li>
+            <li><a href="faqs.html">FAQS</a></li>
+            <li><a href="company.html">COMPANY OVERVIEW</a></li>
+        </ul>
+        <a href="contact.html" class="contact-button">CONTACT US</a> 
+    </nav>
+    
+    <main class="content-container">
+        <!-- RESTORED: cat_and_bird.jpg -->
+        <section class="page-hero" style="background-image: url('cat_and_bird.jpg'); background-repeat: no-repeat;">
+            <h2 style="color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.6);">Cats: Essential Care and Diet</h2>
+        </section>
+
+        <div class="main-layout">
+            
+            <!-- Primary Navigation (Jump Labels) -->
+            <nav class="jump-navigation">
+                <h3>Quick Jumps:</h3>
+                <ul>
+                    <li><a href="#intro">Introduction</a></li>
+                    <li><a href="#zero-four-weeks">Zero - Four Weeks</a></li>
+                    <li><a href="#four-weeks-one-year">Four Weeks - One Year</a></li>
+                    <li><a href="#one-year-seven-years">One Year - Seven Years</a></li>
+                    <li><a href="#seven-years-plus">Seven Years and More</a></li>
+                </ul>
+                <!-- RESTORED: cat1.jpg -->
+                <img src="cat1.jpg" onerror="this.onerror=null;this.src='https://placehold.co/250x150/BDBDBD/003B6D?text=Kitten';" alt="Kitten sleeping" class="nav-image">
+            </nav>
+
+            <article class="cat-content-article">
+                
+                <h1 id="intro" class="article-title">Comprehensive Feline Care Guide</h1>
+                <p>Cats were first domesticated around 7500 BCE in the western Asia region and are currently the second most popular domestic pet in the United States. While there are over 60 unique documented cat breeds, care and diet can differ between breeds. However, some diets and practices are generally recommended for the well-being of your fluffy family member regardless of breed.</p>
+                <!-- RESTORED: cat2.jpg -->
+                <img src="cat2.jpg" onerror="this.onerror=null;this.src='https://placehold.co/300x200/F0F0F0/003B6D?text=Adult+Cat';" alt="Adult cat grooming itself" class="content-image-right">
+                
+                <!-- Zero - Four Weeks -->
+                <h2 id="zero-four-weeks" class="content-subheader">Zero to Four Weeks</h2>
+                <p>It is important the queen (a term commonly used for a female cat that is either pregnant or nursing) directly nurse her young if possible. Monitor your kitten’s growth closely to make sure its growth rate is progressing steadily. If any kitten is not growing at a sufficient rate, a caretaker might need to feed the kitten directly either with a bottle or a feeding tube. Some reasons why kittens might not gain weight appropriately include the following:</p>
+                <ul class="bullet-list">
+                    <li>too many other siblings are competing for mom's milk</li>
+                    <li>gastrointestinal disease</li>
+                    <li>environmental conditions such as extreme heat or cold, or unsanitary conditions</li>
+                </ul>
+                
+                <!-- Four Weeks - One Year -->
+                <h2 id="four-weeks-one-year" class="content-subheader">Four Weeks to One Year</h2>
+                <p>Kittens can start being introduced to soft wet kitten food typically around three to four weeks after birth. According to the ASPCA, kittens at this age should eat half to one cup of dry kitten food or six to nine ounces of wet kitten food per day. If your kitten has difficulties eating hard food, a small amount of water can be added to soften the food. Cat food that is optimized for kittens provides the additional nutrients that are needed for growth, energy, and wellness. Depending on the breed, your cat may have different dietary requirements. You should always consult with your veterinarian for recommendations.</p>
+                <!-- RESTORED: cat3.jpg -->
+                <img src="cat3.jpg" onerror="this.onerror=null;this.src='https://placehold.co/300x200/F0F0F0/003B6D?text=Kitten+Play';" alt="Kitten playing with a toy" class="content-image-left">
+
+                <!-- One Year - Seven Years -->
+                <h2 id="one-year-seven-years" class="content-subheader">One Year to Seven Years</h2>
+                <p>This age is when kittens reach the cat stage and do not need as many nutrients. At this age, their level of activity decreases, and so does their metabolism. It is not recommended to leave food out for the cats all day. Instead, provide food a couple times a day so they eat meals rather than snacking throughout the day. This practice reduces the risk of obesity and other weight-related feline ailments.</p>
+
+                <!-- Seven Years and More -->
+                <h2 id="seven-years-plus" class="content-subheader">Seven Years and More</h2>
+                <p>Much like many living organisms, the body begins to deteriorate and experience a lot of changes. Cats at this age should eat less fats and calories and more quality proteins. This means when you are purchasing packaged foods for your cat, look for food that states a particular protein (such as "salmon") and not just a category (such as fish). This usually means they are byproducts, or combinations, of lesser quality proteins.</p>
+                <!-- RESTORED: cat4.jpg -->
+                <img src="cat4.jpg" onerror="this.onerror=null;this.src='https://placehold.co/300x200/F0F0F0/003B6D?text=Senior+Cat';" alt="Older cat resting peacefully" class="content-image-right">
+
+            </article>
+        </div>
+    </main>
+
+    <!-- FOOTER (Consistent across all pages) -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <a href="contact.html" class="footer-contact-button">CONTACT US</a>
+            <p class="footer-title">Paradigm Pet Professionals</p>
+            <div class="footer-logo">
+                <!-- RESTORED: PPP_logo2.png -->
+                <img src="PPP_logo2.png" onerror="this.onerror=null;this.src='https://placehold.co/30x30/ffffff/003B6D?text=L2';" alt="Paradigm Pet Professionals Logo">
+            </div> 
+    </footer>
+    
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paradigm Pet Professionals - FAQs</title>
+    <style>
+        /* --- Brand Color Variables (Consistent) --- */
+        :root {
+            --color-primary: #003B6D; /* Midnight Blue */
+            --color-accent: #6699CC;  /* Blue Sky (Light Blue) */
+            --color-text: #676767;    /* Dim Gray */
+            --color-background-light: #BDBDBD; /* Silver */
+            --color-white: #ffffff;
+            --color-success: #2ECC71; 
+        }
+        /* Basic Reset and Accessibility Setup */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-background-light); 
+            color: var(--color-text);
+            box-sizing: border-box;
+        }
+
+        * {box-sizing: border-box;}
+
+        a {
+            text-decoration: none;
+            color: var(--color-primary);
+        }
+
+        h1, h2, h3 {
+            color: var(--color-primary);
+        }
+
+        /* --- 1. Header (Consistent) --- */
+        .main-header {
+            background-color: var(--color-primary); 
+            padding: 15px 5%;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-logo {
+            width: 60px; 
+            height: auto;
+            margin-right: 15px;
+            background-color: white; 
+            border-radius: 50%;
+            padding: 5px;
+        }
+
+        .main-header h1 {
+            color: var(--color-white); 
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: normal;
+        }
+
+        /* --- 2. Secondary Navigation Bar (Consistent) --- */
+        .secondary-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center; 
+            background-color: var(--color-white); 
+            padding: 15px 5%;
+            border-bottom: 1px solid #ddd;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .secondary-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 25px;
+            align-items: center; 
+        }
+
+        .secondary-links a {
+            color: var(--color-text); 
+            font-weight: bold;
+            font-size: 0.9em;
+            transition: color 0.3s;
+        }
+
+        .secondary-links a:hover {
+            color: var(--color-accent); 
+        }
+        
+        .secondary-links a.active-page {
+            color: var(--color-accent) !important;
+        }
+
+        .contact-button {
+            background-color: var(--color-accent); 
+            color: white !important; 
+            padding: 10px 20px;
+            border-radius: 3px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: background-color 0.3s;
+            align-self: center; 
+        }
+
+        .contact-button:hover {
+            background-color: #5380b3; 
+        }
+
+        /* --- Content Layout Styles --- */
+
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        .main-layout {
+            display: flex;
+            gap: 30px;
+            padding-bottom: 30px;
+            padding-top: 20px; 
+            flex-wrap: wrap; 
+        }
+        
+        .article-content { 
+            flex-grow: 1;
+            width: 100%; 
+            padding: 30px; 
+            background-color: var(--color-white); 
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            max-width: 800px; 
+            margin: 0 auto; 
+        }
+        
+        .article-title {
+            color: var(--color-primary);
+            font-size: 2.5em;
+            border-bottom: 3px solid var(--color-accent);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            text-align: center; 
+        }
+        
+        /* FAQ Styling */
+        .faq-intro {
+            text-align: center;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .faq-item {
+            margin-bottom: 35px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            background-color: #fcfcfc;
+        }
+        
+        .faq-question {
+            color: var(--color-accent);
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-top: 0;
+            margin-bottom: 10px;
+            border-bottom: 2px dashed #eee;
+            padding-bottom: 5px;
+        }
+        
+        .faq-answer {
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        .highlight-action {
+            font-weight: bold;
+            color: var(--color-primary);
+        }
+
+
+        /* --- 5. Footer (Consistent) --- */
+        .main-footer {
+            background-color: var(--color-primary); 
+            color: white;
+            padding: 20px 5%;
+            margin-top: 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-contact-button {
+            background-color: var(--color-accent); 
+            color: white !important;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 3px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            border: 1px solid white;
+        }
+
+        .footer-contact-button:hover {
+            background-color: #5380b3;
+        }
+
+        .footer-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .footer-logo img {
+            height: 30px; 
+            width: auto;
+            background-color: white;
+            padding: 3px;
+            border-radius: 50%;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .secondary-nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .secondary-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER (Consistent across all pages) -->
+    <header class="main-header">
+        <div class="logo-container">
+            <img src="PPP_logo.png" onerror="this.onerror=null;this.src='https://placehold.co/60x60/ffffff/003B6D?text=Logo';" alt="Paradigm Pet Professionals Logo" class="header-logo"> 
+            <h1>Paradigm Pet Professionals</h1>
+        </div>
+    </header>
+
+    <!-- SECONDARY NAVIGATION BAR (Main Menu) - Corrected Order: FISH before BIRDS -->
+    <nav class="secondary-nav">
+        <ul class="secondary-links">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="cats.html">CATS</a></li>
+            <li><a href="dogs.html">DOGS</a></li>
+            <li><a href="fish.html">FISH</a></li>
+            <li><a href="birds.html">BIRDS</a></li>
+            <li><a href="small_animal.html">SMALL ANIMAL OWNERS CONTENT</a></li>
+            <li><a href="faqs.html" class="active-page">FAQS</a></li>
+            <li><a href="company.html">COMPANY OVERVIEW</a></li>
+        </ul>
+        <a href="contact.html" class="contact-button">CONTACT US</a> 
+    </nav>
+
+    <main class="content-container">
+        
+        <div class="main-layout">
+            
+            <!-- MAIN ARTICLE CONTENT CONTAINER (White background card) -->
+            <article class="article-content">
+                
+                <h1 class="article-title">Frequently Asked Questions (FAQs)</h1>
+                
+                <p class="faq-intro">
+                    Our “Pexperts” typically encounter the following questions when consulting with prospective “pet parents:”
+                </p>
+                
+                <!-- FAQ Item 1: Fleas -->
+                <div class="faq-item">
+                    <h2 class="faq-question">What is the best way to rid my dog or cat of fleas?</h2>
+                    <p class="faq-answer">
+                        Sometimes our furry friends pick up hitchhikers that make them very itchy and uncomfortable. If gone unchecked, fleas can infest your home, making it even more difficult to rid them from your loved one’s coat. 
+                        
+                        <span class="highlight-action">To eliminate fleas, choose a shampoo specially formulated to kill fleas and be sure to read and follow all instructions on the label.</span> 
+                        
+                        Repeat treatment as necessary until your pet is free of fleas; if you see skin irritation, stop use immediately and contact your local vet.
+                    </p>
+                </div>
+                
+                <!-- FAQ Item 2: Bird Lifespan -->
+                <div class="faq-item">
+                    <h2 class="faq-question">How long can I expect my pet bird to live?</h2>
+                    <p class="faq-answer">
+                        The answer can vary widely depending on the type of bird, the size, the environment, and of course, mother nature. Assuming all is well in the external factors that are out of the owner's control, cockatiels and budgies live up to 20 years old on average. However, many parrot variations are known to live nearly an astounding 100 years! 
+                        
+                        <span class="highlight-action">Longevity can be increased by keeping annual veterinarian visits, maintaining a healthy diet, and keeping your feathery friend's environment sanitary.</span>
+                    </p>
+                </div>
+
+                <!-- FAQ Item 3: Snake Feeding -->
+                <div class="faq-item">
+                    <h2 class="faq-question">How often should I feed my pet snake?</h2>
+                    <p class="faq-answer">
+                        Most snakes eat one to two times per week, depending on their age, size, and activity level. Female snakes often increase their food intake as breeding season gets underway. 
+                        
+                        Some snakes can go as long as two weeks before needing their next meal; this is normal. <span class="highlight-action">However, if your snake has not eaten in two or three weeks and seems lethargic, reach out to your local vet to determine if your snake might be ill or injured.</span>
+                    </p>
+                </div>
+                
+                <p style="text-align: center; margin-top: 40px; font-size: 1.1em;">
+                    <span style="font-weight: bold; color: var(--color-primary);">Have a question not listed here?</span> 
+                    <a href="contact.html" style="color: var(--color-accent); text-decoration: underline;">Contact a Pexpert for a one-on-one consultation.</a>
+                </p>
+
+            </article>
+        </div>
+    </main>
+
+    <!-- FOOTER (Consistent across all pages) -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <a href="contact.html" class="footer-contact-button">CONTACT US</a>
+            <p class="footer-title">Paradigm Pet Professionals</p>
+            <div class="footer-logo">
+                <img src="PPP_logo2.png" onerror="this.onerror=null;this.src='https://placehold.co/30x30/ffffff/003B6D?text=L2';" alt="Paradigm Pet Professionals Logo">
+            </div> 
+        </div> 
+    </footer>
+
+</body>
+</html>

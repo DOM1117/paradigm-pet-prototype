@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paradigm Pet Professionals - Contact Us</title>
+    <style>
+        /* --- Brand Color Variables --- */
+        :root {
+            --color-primary: #003B6D; /* Midnight Blue */
+            --color-accent: #6699CC;  /* Blue Sky (Light Blue) */
+            --color-text: #676767;    /* Dim Gray */
+            --color-background-light: #BDBDBD; /* Silver */
+            --color-white: #ffffff;
+            /* Note: The user's new CSS overwrites the submit button color below */
+            --color-success: #2ECC71; 
+        }
+        /* Basic Reset and Accessibility Setup */
+        body {
+            /* Updated font-family to match user's requested style */
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-background-light); 
+            color: var(--color-text);
+        }
+
+        /* Added box-sizing rule from user's provided CSS */
+        * {box-sizing: border-box;}
+
+        a {
+            text-decoration: none;
+            color: var(--color-primary);
+        }
+
+        h1, h2, h3 {
+            color: var(--color-primary);
+        }
+
+        /* --- 1. Header (Midnight Blue Top Bar) --- */
+        .main-header {
+            background-color: var(--color-primary); 
+            padding: 15px 5%;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-logo {
+            width: 60px; 
+            height: auto;
+            margin-right: 15px;
+            background-color: white; 
+            border-radius: 50%;
+            padding: 5px;
+        }
+
+        .main-header h1 {
+            color: var(--color-white); 
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: normal;
+        }
+
+        /* --- 2. Secondary Navigation Bar (Main Menu) */
+        .secondary-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--color-white); 
+            padding: 15px 5%;
+            border-bottom: 1px solid #ddd;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .secondary-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 25px;
+        }
+
+        .secondary-links a {
+            color: var(--color-text); /* Default: Dim Gray */
+            font-weight: bold;
+            font-size: 0.9em;
+            transition: color 0.3s;
+        }
+
+        .secondary-links a:hover {
+            color: var(--color-accent); /* Hover: Blue Sky */
+        }
+        
+        /* Highlight for the current page */
+        .secondary-links a.active-page {
+            color: var(--color-accent) !important;
+        }
+
+        /* Prominent Contact Us Button (Light Blue/Accent) */
+        .contact-button {
+            background-color: var(--color-accent); /* LIGHT BLUE ACCENT COLOR (The primary button color) */
+            color: white !important; /* Ensure text color is white on the button */
+            padding: 10px 20px;
+            border-radius: 3px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: background-color 0.3s;
+        }
+
+        .contact-button:hover {
+            background-color: #5380b3; /* Darker accent blue on hover */
+        }
+
+        /* --- Form and Input Styles (Overwritten by User's Request) --- */
+
+        /* Updated inputs/select/textarea style from user's provided CSS */
+        input[type=text], input[type=email], select, textarea {
+            width: 100%; 
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            margin-top: 6px;
+            margin-bottom: 16px; /* Provides vertical spacing */
+            resize: vertical;
+        }
+        
+        /* Updated submit button style from user's provided CSS (Green) */
+        input[type=submit] {
+            background-color: #6699cc; /* User's green color */
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold; 
+            text-transform: uppercase;
+            transition: background-color 0.3s;
+            display: inline-block; 
+        }
+
+        /* Updated submit button hover style from user's provided CSS (Darker Green) */
+        input[type=submit]:hover {
+            background-color: #bdbdbd; /* User's darker green on hover */
+        }
+        
+        /* Added .container style from user's provided CSS */
+        .container {
+            border-radius: 5px;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+
+        /* --- Content Layout Styles (Matching other pages) --- */
+
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        /* Main content block now has max-width and margin auto for centering */
+        .article-content { 
+            margin-top: 20px;
+            margin-bottom: 30px;
+            padding: 30px; 
+            background-color: var(--color-white); 
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            max-width: 700px; 
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .article-title {
+            color: var(--color-primary);
+            font-size: 2em;
+            border-bottom: 3px solid var(--color-accent);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            text-align: center; 
+        }
+
+        /* --- 5. Footer --- */
+        .main-footer {
+            background-color: var(--color-primary); 
+            color: white;
+            padding: 20px 5%;
+            margin-top: 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-contact-button {
+            background-color: var(--color-accent); 
+            color: white !important;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 3px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            border: 1px solid white;
+        }
+
+        .footer-contact-button:hover {
+            background-color: #5380b3;
+        }
+
+        .footer-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .footer-logo img {
+            height: 30px; 
+            width: auto;
+            background-color: white;
+            padding: 3px;
+            border-radius: 50%;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .secondary-nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .secondary-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER (Consistent across all pages) -->
+    <header class="main-header">
+        <div class="logo-container">
+            <img src="PPP_logo.png" onerror="this.onerror=null;this.src='https://placehold.co/60x60/ffffff/003B6D?text=Logo';" alt="Paradigm Pet Professionals Logo" class="header-logo"> 
+            <h1>Paradigm Pet Professionals</h1>
+        </div>
+    </header>
+
+    <!-- SECONDARY NAVIGATION BAR (Main Menu) -->
+   <nav class="secondary-nav">
+        <ul class="secondary-links">
+            <!-- Navigation links are in the correct order -->
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="cats.html">CATS</a></li>
+            <li><a href="dogs.html">DOGS</a></li>
+            <li><a href="fish.html">FISH</a></li> <!-- FISH moved before BIRDS -->
+            <li><a href="birds.html">BIRDS</a></li> 
+            <!-- Removed class="active-page" attribute from the link -->
+            <li><a href="small_animal.html">SMALL ANIMAL OWNERS CONTENT</a></li>
+            <li><a href="faqs.html">FAQS</a></li>
+            <li><a href="company.html">COMPANY OVERVIEW</a></li>
+        </ul>
+        <a href="contact.html" class="contact-button">CONTACT US</a> 
+    </nav>
+
+    <main class="content-container">
+        
+        <!-- MAIN ARTICLE CONTENT CONTAINER (White background card, now centered and slightly narrower) -->
+        <article class="article-content">
+            
+            <h1 class="article-title">Request a Consultation</h1>
+            
+            <p style="text-align: center; margin-bottom: 30px;">All fields are required. We will contact you within 48 hours to schedule a consultation.</p>
+
+            <!-- CONTACT FORM - Wrapped in a container div to apply the user's requested background color -->
+            <div class="container">
+                <form action="action_page.php" method="POST">
+
+                    <!-- 1. First Name -->
+                    <label for="fname">First Name</label>
+                    <input type="text" id="fname" name="firstname" placeholder="Your name.." required>
+
+                    <!-- 2. Last Name -->
+                    <label for="lname">Last Name</label>
+                    <input type="text" id="lname" name="lastname" placeholder="Your last name.." required>
+                    
+                    <!-- 3. Email Address -->
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Your email.." required>
+                    
+                    <!-- 4. Pet Type -->
+                    <label for="pet-type">Pet Type</label>
+                    <select id="pet-type" name="pet-type" required>
+                        <option value="" disabled selected>Select a Pet Type</option>
+                        <option value="cat">Cat</option>
+                        <option value="dog">Dog</option>
+                        <option value="fish">Fish</option>
+                        <option value="other">Other</option>
+                    </select>
+
+                    <!-- 5. Subject -->
+                    <label for="subject">Subject</label>
+                    <textarea id="subject" name="subject" placeholder="Write something.." style="height:200px" required></textarea>
+
+                    <!-- Submit Button now uses the green color from the provided CSS -->
+                    <input type="submit" value="SUBMIT">
+
+                </form>
+            </div>
+            
+        </article>
+
+    </main>
+
+    <!-- FOOTER (Consistent across all pages) -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <a href="contact.html" class="footer-contact-button">CONTACT US</a>
+            <p class="footer-title">Paradigm Pet Professionals</p>
+            <div class="footer-logo">
+                <img src="PPP_logo2.png" onerror="this.onerror=null;this.src='https://placehold.co/30x30/ffffff/003B6D?text=L2';" alt="Paradigm Pet Professionals Logo">
+            </div> 
+        </div> 
+    </footer>
+
+</body>
+</html>

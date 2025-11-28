@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paradigm Pet Professionals - Home</title>
+    <style>
+        /* --- Brand Color Variables --- */
+        :root {
+            --color-primary: #003B6D; /* Midnight Blue */
+            --color-accent: #6699CC;  /* Blue Sky */
+            --color-text: #676767;    /* Dim Gray */
+            --color-background-light: #BDBDBD; /* Silver */
+            --color-white: #ffffff;
+        }
+        /* Basic Reset and Accessibility Setup */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-background-light); 
+            color: var(--color-text);
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--color-primary);
+        }
+
+        h1, h2, h3 {
+            color: var(--color-primary);
+        }
+
+        /* --- 1. Header (Midnight Blue Top Bar) --- */
+        .main-header {
+            background-color: var(--color-primary); 
+            padding: 15px 5%;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-logo {
+            width: 60px; 
+            height: auto;
+            margin-right: 15px;
+            background-color: white; 
+            border-radius: 50%;
+            padding: 5px;
+        }
+
+        .main-header h1 {
+            color: var(--color-white); 
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: normal;
+        }
+
+        /* --- 2. Secondary Navigation Bar (Main Menu) --- */
+        .secondary-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--color-white); 
+            padding: 15px 5%;
+            border-bottom: 1px solid #ddd;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .secondary-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 25px;
+        }
+
+        .secondary-links a {
+            color: var(--color-text); /* Default: Dim Gray */
+            font-weight: bold;
+            font-size: 0.9em;
+            transition: color 0.3s;
+        }
+
+        .secondary-links a:hover {
+            color: var(--color-accent); /* Hover: Blue Sky */
+        }
+        
+        /* Highlight for the current page - kept this CSS but removed the class from the HTML */
+        .secondary-links a.active-page {
+            color: var(--color-accent) !important;
+        }
+
+        /* Prominent Contact Us Button (Blue Sky) */
+        .contact-button {
+            background-color: var(--color-accent); 
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 3px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: background-color 0.3s;
+        }
+
+        .contact-button:hover {
+            background-color: #5380b3; 
+        }
+
+        /* --- 5. Footer --- */
+        .main-footer {
+            background-color: var(--color-primary); 
+            color: white;
+            padding: 20px 5%;
+            margin-top: 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-contact-button {
+            background-color: var(--color-accent); 
+            color: white !important;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 3px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            border: 1px solid white;
+        }
+
+        .footer-contact-button:hover {
+            background-color: #5380b3;
+        }
+
+        .footer-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .footer-logo img {
+            height: 30px; 
+            width: auto;
+            background-color: white;
+            padding: 3px;
+            border-radius: 50%;
+        }
+
+        /* --- Content Layout Styles (Matching other pages) --- */
+        .home-hero {
+            /* Centers animal_cluster.png as requested */
+            background-size: cover;
+            background-position: center; 
+            background-repeat: no-repeat;
+            height: 350px; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            border-radius: 8px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .home-hero h2 {
+            color: var(--color-white); 
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.9);
+            font-size: 2.5em;
+            background-color: rgba(0, 59, 109, 0.5); /* Semi-transparent overlay for text readability */
+            padding: 10px 20px;
+            border-radius: 5px;
+        }
+
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        .main-layout {
+            display: flex;
+            gap: 30px;
+            padding-bottom: 30px;
+        }
+        
+        .article-content { /* Gives the text a white background and shadow */
+            flex-grow: 1;
+            width: 100%; /* Ensure full width when no sidebar exists */
+            padding: 20px;
+            background-color: var(--color-white); 
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .article-title {
+            color: var(--color-primary);
+            font-size: 2em;
+            border-bottom: 3px solid var(--color-accent);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        .adoption-resources {
+            list-style-type: disc;
+            padding-left: 20px;
+            color: var(--color-text);
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .secondary-nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .secondary-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .home-hero h2 {
+                font-size: 1.8em;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER (Consistent across all pages) -->
+    <header class="main-header">
+        <div class="logo-container">
+            <img src="PPP_logo.png" onerror="this.onerror=null;this.src='https://placehold.co/60x60/ffffff/003B6D?text=Logo';" alt="Paradigm Pet Professionals Logo" class="header-logo"> 
+            <h1>Paradigm Pet Professionals</h1>
+        </div>
+    </header>
+
+    <!-- SECONDARY NAVIGATION BAR (Main Menu) -->
+   <nav class="secondary-nav">
+        <ul class="secondary-links">
+            <!-- Navigation links are in the correct order -->
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="cats.html">CATS</a></li>
+            <li><a href="dogs.html">DOGS</a></li>
+            <li><a href="fish.html">FISH</a></li> <!-- FISH moved before BIRDS -->
+            <li><a href="birds.html">BIRDS</a></li> 
+            <!-- Removed class="active-page" attribute from the link -->
+            <li><a href="small_animal.html">SMALL ANIMAL OWNERS CONTENT</a></li>
+            <li><a href="faqs.html">FAQS</a></li>
+            <li><a href="company.html">COMPANY OVERVIEW</a></li>
+        </ul>
+        <a href="contact.html" class="contact-button">CONTACT US</a> 
+    </nav>
+    
+    <main class="content-container">
+        
+        <!-- HERO SECTION: Uses animal_cluster.png as background, centered and responsive -->
+        <section class="home-hero" style="background-image: url('animal_cluster.png');">
+             <h2>Expert Pet Guidance</h2>
+        </section>
+
+        <div class="main-layout">
+            
+            <!-- MAIN ARTICLE CONTENT (Styled with white background) -->
+            <article class="article-content">
+                
+                <h1 id="intro" class="article-title">ABOUT US</h1>
+                
+                <p><strong>PARADIGM PET PROFESSIONALS</strong></p>
+                <p>Pets are nature's gift to humanity. It has been scientifically proven that opening our homes and hearts to a pet increases our longevity and improves our overall quality of life as well as the lives of our pets. At Pet Paradigm Professionals, our mission is to offer resources to help you care for your furry, scaly, feathery, and slimy loved ones. Our pet experts—or “Pexperts”—have been working with pet owners and professionals alike for the past twelve years. They offer one-on-one consultations with current and prospective pet owners as well as group presentations designed for veterinary, pet shelter, and pet breeding professionals.</p>
+                
+                <p>Looking for basic pet care advice for the most common type of pets? Need additional help determining which type of pet is right for you and your family? We will work with you and provide tailored evidence-based pet care to ensure lifelong health and wellness of your new companion.</p>
+                
+                <p>LOOKING FOR YOUR NEW BEST FRIEND? THE FOLLOWING ORGANIZATIONS CAN HELP YOU FIND AND ADOPT THE PERFECT COMPANION:</p>
+                
+                <ul class="adoption-resources">
+                    <li><a href="https://bestfriends.org/pet-care-resources/issues/pet-adoption-resources" target="_blank">General Pet Resources</a></li>
+                    <li><a href="https://www.aspca.org/" target="_blank">ASPCA</a></li>
+                    <li><a href="https://www.sterlingshelter.org/humane-society/koi-fish-rescue/" target="_blank">Fish Rescue</a></li>
+                    <li><a href="https://savethesnakes.org/snakerescuecall/" target="_blank">Snake Rescue</a></li>
+                    <li><a href="https://ftlob.rescuegroups.org/" target="_blank">Bird Rescue</a></li>
+                </ul>
+                
+                <p>We are also happy to help you navigate the adoption process! We will guide you through each step in the process from determining which type of pet is best suited for your family and home environment, to completing the necessary paperwork, to bringing your new loved one home. Please fill out our contact form to request a consultation. We will contact you within 48 hours to schedule a consultation. All fields are required.</p>
+                
+            </article>
+        </div>
+    </main>
+
+    <!-- FOOTER (Consistent across all pages) -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <a href="contact.html" class="footer-contact-button">CONTACT US</a>
+            <p class="footer-title">Paradigm Pet Professionals</p>
+            <div class="footer-logo">
+                <img src="PPP_logo2.png" onerror="this.onerror=null;this.src='https://placehold.co/30x30/ffffff/003B6D?text=L2';" alt="Paradigm Pet Professionals Logo">
+            </div> 
+        </div> 
+    </footer>
+
+</body>
+</html>
